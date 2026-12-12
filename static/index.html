@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Puente · Envía archivos en vivo</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Puente</a>
+    <span class="tag">Sin subidas. El archivo pasa en vivo de una pestaña a otra.</span>
+  </header>
+
+  <!-- Anuncio superior: pega aquí tu script (AdSense, etc.) -->
+  <aside class="ad-slot ad-slot-banner" id="ad-top" aria-label="Publicidad"></aside>
+
+  <main class="card">
+    <section data-view="send">
+      <h1>Envía un archivo sin subirlo a ningún servidor</h1>
+      <p class="lead">Elige un archivo, comparte el enlace y mantén esta pestaña abierta hasta que termine.</p>
+      <p class="note">Cifrado de extremo a extremo: la clave viaja solo en el enlace (después del #) y el servidor nunca la ve.</p>
+      <label id="dropzone" class="dropzone" tabindex="0">
+        <input id="file-input" type="file" hidden>
+        <strong>Suelta un archivo aquí</strong>
+        <span>o haz clic para elegirlo</span>
+      </label>
+    </section>
+
+    <section data-view="share" hidden>
+      <h1 id="s-name">archivo</h1>
+      <p class="lead" id="s-size"></p>
+      <div class="warn" role="alert">No cierres esta pestaña hasta que termine la descarga.</div>
+      <div class="share">
+        <div class="linkrow">
+          <input id="share-link" type="text" readonly aria-label="Enlace para compartir">
+          <button id="copy-btn" class="btn" type="button">Copiar enlace</button>
+        </div>
+        <div id="qr" class="qr" aria-label="Código QR del enlace"></div>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="s-bar"></i></div>
+      <div class="meta"><span id="s-pct">0 %</span><span id="s-speed">0.0 MB/s</span></div>
+      <p id="s-status" class="status"></p>
+    </section>
+
+    <section data-view="recv" hidden>
+      <h1 id="r-name">Conectando…</h1>
+      <p class="lead" id="r-size"></p>
+      <!-- Anuncio destacado: visible mientras se espera / descarga -->
+      <aside class="ad-slot ad-slot-box" id="ad-box" aria-label="Publicidad"></aside>
+      <button id="download-btn" class="btn btn-primary" type="button" disabled>Descargar ahora</button>
+      <p id="fallback-note" class="note" hidden>Tu navegador guardará el archivo en memoria antes de descargarlo. Para archivos de varios GB usa Chrome o Edge.</p>
+      <div id="r-progress" hidden>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="r-bar"></i></div>
+        <div class="meta"><span id="r-pct">0 %</span><span id="r-speed">0.0 MB/s</span></div>
+      </div>
+      <p id="r-status" class="status"></p>
+    </section>
+
+    <section data-view="error" hidden>
+      <h1>No se pudo continuar</h1>
+      <p id="error-text" class="lead"></p>
+      <a class="btn" href="/">Enviar un archivo</a>
+    </section>
+  </main>
+
+  <!-- Anuncio inferior -->
+  <aside class="ad-slot ad-slot-banner" id="ad-bottom" aria-label="Publicidad"></aside>
+
+  <script type="module" src="/static/sender.js"></script>
+  <script type="module" src="/static/receiver.js"></script>
+</body>
+</html>
